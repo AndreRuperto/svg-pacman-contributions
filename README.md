@@ -178,14 +178,15 @@ Esta versão inclui várias melhorias em relação à implementação original:
   - **Conservador**: Extremamente cauteloso, prioriza a sobrevivência acima de tudo. Evita ativamente áreas com fantasmas mesmo que contenha muitos pontos, resultando em um jogo mais longo e seguro.
 
 ## Fantasmas
-Os fantasmas são desenhados em vetor, com traço próprio: uma cúpula com a barra recortada de um jeito por personalidade (pontas, ondas, dois cortes, cauda torta), para distinguir mesmo sem cor. A cor de cada um vem do tema. As cores abaixo são as dos temas escuros.
 
-| Fantasma | Silhueta | Comportamento |
-|:--------:|:----------------:|:-------------|
-| **Blinky** (violeta) | pontas na barra | Perseguidor agressivo que mira diretamente no Pac-Man. Fica mais rápido quando restam poucos pontos no mapa, o que os jogadores chamam de "modo Elroy". |
-| **Pinky** (rosa) | barra em ondas | Estrategista que tenta emboscar o Pac-Man se posicionando 4 casas à frente da direção atual dele. É especialista em armadilhas e emboscadas. |
-| **Inky** (ciano) | barra com dois cortes | Imprevisível e complexo. Usa a posição do Blinky como referência para seu movimento, calculando um vetor que passa pelo Pac-Man e depois dobrando essa distância. |
-| **Clyde** (laranja) | cauda torta | Tímido e errático. Persegue o Pac-Man quando está longe, mas quando se aproxima a menos de 8 casas de distância, foge para seu canto. Esse comportamento "tímido" o torna menos previsível. |
+Cada fantasma tem desenho próprio e um jeito de recortar a barra, para distinguir mesmo sem cor. As cores mudam com o tema.
+
+| Fantasma | Como joga |
+|:--------:|:----------|
+| <picture><source media="(prefers-color-scheme: light)" srcset="docs/fantasmas/blinky-claro.svg"><img src="docs/fantasmas/blinky-escuro.svg" width="54" alt="Blinky, fantasma violeta, olhando para os lados"></picture><br>**Blinky** | Vai direto no Pac-Man e acelera quando restam poucos pontos (o "modo Elroy"). |
+| <picture><source media="(prefers-color-scheme: light)" srcset="docs/fantasmas/pinky-claro.svg"><img src="docs/fantasmas/pinky-escuro.svg" width="54" alt="Pinky, fantasma rosa, olhando para os lados"></picture><br>**Pinky** | Arma emboscada: mira 4 casas à frente do Pac-Man. |
+| <picture><source media="(prefers-color-scheme: light)" srcset="docs/fantasmas/inky-claro.svg"><img src="docs/fantasmas/inky-escuro.svg" width="54" alt="Inky, fantasma ciano, olhando para os lados"></picture><br>**Inky** | Imprevisível: usa a posição do Blinky para calcular aonde ir. |
+| <picture><source media="(prefers-color-scheme: light)" srcset="docs/fantasmas/clyde-claro.svg"><img src="docs/fantasmas/clyde-escuro.svg" width="54" alt="Clyde, fantasma laranja, olhando para os lados"></picture><br>**Clyde** | Tímido: persegue de longe e foge para o canto a menos de 8 casas. |
 
 ## Desenvolvimento
 

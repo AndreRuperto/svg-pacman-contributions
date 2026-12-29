@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1 0 18 20" width="72" height="80">
+<style>
+.f{animation:flutua 1.6s ease-in-out infinite}
+.o{opacity:0;animation:olha 4.8s step-end infinite}
+.o0{opacity:1}.o1{animation-delay:-3.6s}.o2{animation-delay:-2.4s}.o3{animation-delay:-1.2s}
+@keyframes flutua{50%{transform:translateY(-1px)}}
+@keyframes olha{0%{opacity:1}25%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.f,.o{animation:none}}
+</style>
+<g class="f">
+<path d="M3 18.5V9a7 7 0 0 1 14 0v9.5h-3.5l-1-2-1 2h-3l-1-2-1 2Z" fill="#66D9E8"/>
+<g class="o o0"><path d="M5 9.4a2.3 2.7 0 1 0 4.6 0a2.3 2.7 0 1 0 -4.6 0ZM10.4 9.4a2.3 2.7 0 1 0 4.6 0a2.3 2.7 0 1 0 -4.6 0Z" fill="#FFFFFF"/><path d="M7.15 9.6a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0ZM12.55 9.6a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0Z" fill="#1F2A6B"/></g>
+<g class="o o1"><path d="M5 9.4a2.3 2.7 0 1 0 4.6 0a2.3 2.7 0 1 0 -4.6 0ZM10.4 9.4a2.3 2.7 0 1 0 4.6 0a2.3 2.7 0 1 0 -4.6 0Z" fill="#FFFFFF"/><path d="M6.05 10.9a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0ZM11.45 10.9a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0Z" fill="#1F2A6B"/></g>
+<g class="o o2"><path d="M5 9.4a2.3 2.7 0 1 0 4.6 0a2.3 2.7 0 1 0 -4.6 0ZM10.4 9.4a2.3 2.7 0 1 0 4.6 0a2.3 2.7 0 1 0 -4.6 0Z" fill="#FFFFFF"/><path d="M4.95 9.6a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0ZM10.35 9.6a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0Z" fill="#1F2A6B"/></g>
+<g class="o o3"><path d="M5 9.4a2.3 2.7 0 1 0 4.6 0a2.3 2.7 0 1 0 -4.6 0ZM10.4 9.4a2.3 2.7 0 1 0 4.6 0a2.3 2.7 0 1 0 -4.6 0Z" fill="#FFFFFF"/><path d="M6.05 8.3a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0ZM11.45 8.3a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0Z" fill="#1F2A6B"/></g>
+</g>
+</svg>
