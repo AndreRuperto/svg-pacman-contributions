@@ -1,9 +1,11 @@
+import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import type { Partida } from '../../src/runner.js';
 import { JOGADORES_URL } from '../../site/src/cron.js';
 import type { Jogador } from '../../site/src/jogadores.js';
 import {
   JOGADORES_LOCAL,
+  RECARGA_MS,
   aparar,
   conferirDivergencia,
   configDoAmbiente,
@@ -72,6 +74,27 @@ describe('listaRecarregavel', () => {
     expect(logs.some((m) => m.includes('fora do ar'))).toBe(true);
     expect(await lista.recarregar()).toBe(true);
     expect(lista.atual()).toEqual(b);
+  });
+
+  it('na visita, relê só depois de 10 minutos, sem fazer o visitante esperar', async () => {
+    let relogio = 0;
+    let cargas = 0;
+    const lista = listaRecarregavel(async () => (++cargas === 1 ? a : b), () => {}, () => relogio);
+    await lista.recarregar();
+    relogio = RECARGA_MS - 1;
+    lista.paraVisita();
+    expect(cargas).toBe(1);
+    relogio = RECARGA_MS;
+    expect(lista.paraVisita()).toEqual(a); // responde já, com a lista que tem
+    lista.paraVisita(); // visita simultânea não dispara outra carga
+    await new Promise((r) => setTimeout(r, 0));
+    expect(cargas).toBe(2);
+    expect(lista.paraVisita()).toEqual(b);
+  });
+
+  it('o servidor não tem relógio fixo: ele impediria o Railway de hibernar o site', () => {
+    const fonte = readFileSync(new URL('../../site/src/web.ts', import.meta.url), 'utf8');
+    expect(fonte, 'atualize na visita (lista.paraVisita), não com setInterval').not.toMatch(/setInterval\(/);
   });
 });
 
