@@ -16,8 +16,12 @@ const COLUNAS = `login, data::text AS data, pontos, fantasmas, mortes, maior_com
 export class PgRepo implements PartidaRepo {
   constructor(private readonly sql: Sql) {}
 
-  static fromUrl(url: string): PgRepo {
-    return new PgRepo(postgres(url, { max: 4, onnotice: () => {} }));
+  /**
+   * `fecharOciosaEm` (segundos) fecha conexões paradas: abertas, elas trocam pacotes com o banco
+   * e impedem o Railway de hibernar o site.
+   */
+  static fromUrl(url: string, { fecharOciosaEm }: { fecharOciosaEm?: number } = {}): PgRepo {
+    return new PgRepo(postgres(url, { max: 4, ...(fecharOciosaEm ? { idle_timeout: fecharOciosaEm } : {}), onnotice: () => {} }));
   }
 
   /** Cria as tabelas se não existirem (idempotente). */

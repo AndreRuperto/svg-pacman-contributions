@@ -12,7 +12,10 @@ import { MemoryRepo, type PartidaRepo, type PartidaSalva } from './repo.js';
 import { PgRepo } from './repo-pg.js';
 import { recuperarSnapshot } from './snapshot.js';
 
-/** A lista de jogadores é relida a cada 10 minutos. */
+/**
+ * Idade a partir da qual a lista de jogadores é relida, na próxima visita. Não usar `setInterval`:
+ * tráfego de saída periódico impede o Railway de hibernar o serviço.
+ */
 export const RECARGA_MS = 10 * 60_000;
 /** Sem banco, o servidor local joga só estes últimos dias, para as telas terem dados. */
 export const DIAS_DEV = 14;
@@ -54,11 +57,22 @@ export function configDoAmbiente(env: NodeJS.ProcessEnv): WebConfig {
 }
 
 /** Lista de jogadores que pode ser relida; numa falha, fica a última que funcionou. */
-export function listaRecarregavel(carregar: () => Promise<Jogador[]>, log: (m: string) => void) {
+export function listaRecarregavel(
+  carregar: () => Promise<Jogador[]>,
+  log: (m: string) => void,
+  agora: () => number = Date.now
+) {
   let atual: Jogador[] = [];
-  return {
+  let ultimaTentativa = -Infinity;
+  const lista = {
     atual: (): Jogador[] => atual,
+    /** Lista para uma visita: responde na hora com a que tem e, se ela está velha, relê em segundo plano. */
+    paraVisita(): Jogador[] {
+      if (agora() - ultimaTentativa >= RECARGA_MS) void lista.recarregar();
+      return atual;
+    },
     async recarregar(): Promise<boolean> {
+      ultimaTentativa = agora();
       try {
         atual = await carregar();
         return true;
@@ -68,6 +82,7 @@ export function listaRecarregavel(carregar: () => Promise<Jogador[]>, log: (m: s
       }
     }
   };
+  return lista;
 }
 
 /** Esperas entre as novas tentativas da primeira carga da lista. */
@@ -140,7 +155,7 @@ export async function main(env: NodeJS.ProcessEnv = process.env): Promise<void> 
   let repo: PartidaRepo;
   let pg: PgRepo | undefined;
   if (cfg.databaseUrl) {
-    pg = PgRepo.fromUrl(cfg.databaseUrl);
+    pg = PgRepo.fromUrl(cfg.databaseUrl, { fecharOciosaEm: 60 });
     await pg.migrate();
     repo = pg;
   } else {
@@ -155,7 +170,6 @@ export async function main(env: NodeJS.ProcessEnv = process.env): Promise<void> 
     () => loadJogadores({ ...fonte, hoje: ultimoDiaCompleto() } as LoadOptions),
     log
   );
-  const recargas = () => setInterval(() => void lista.recarregar(), RECARGA_MS).unref();
   let listaPronta: Promise<boolean>;
   if (pg) {
     // Produção: sem lista não sobe (o Railway reinicia o serviço).
@@ -164,15 +178,14 @@ export async function main(env: NodeJS.ProcessEnv = process.env): Promise<void> 
       throw new Error('não consegui ler a lista de jogadores depois de 4 tentativas');
     }
     listaPronta = Promise.resolve(true);
-    recargas();
   } else {
     // Desenvolvimento: as tentativas correm em segundo plano.
-    listaPronta = primeiraCarga(lista).finally(recargas);
+    listaPronta = primeiraCarga(lista);
   }
 
   const app = createApp({
     repo,
-    jogadores: lista.atual,
+    jogadores: lista.paraVisita,
     hoje: () => ultimoDiaCompleto(),
     confiarProxy: cfg.confiarProxy,
     podeDesenhar: Boolean(token),
